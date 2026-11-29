@@ -65,7 +65,7 @@ int8_t set_Error(int8_t _err, char *nam)
 					for(i = 0; i < WEIGHT_AVERAGE_BUFFER; i++) journal.jprintf("%d,", Weight_adc_filter[i]);
 					journal.jprintf("] %d", Weight_adc_idx);
 				} else if(_err == ERR_PWM_DRY_RUN || _err == ERR_PWM_MAX) {
-					journal.jprintf(" WBTime:%d", WaterBoosterTimeout);
+					journal.jprintf(" WBTime:%u", WaterBoosterTimeout);
 
 				}
 				journal.jprintf("\n");

@@ -1440,8 +1440,9 @@ void vReadSensor(void *)
 		{
 			// Основная группа регистров, включая мощность
 			if(MC.dPWM.get_readState(0) == OK) {
-				if(WaterBoosterStatus > 0 && WaterBoosterTimeout > MC.Option.PWM_StartingTime) {
+				if(WaterBoosterStatus > 0 && WaterBoosterTimeout > (uint32_t)MC.Option.PWM_StartingTime) {
 					if(MC.Option.PWM_DryRun && MC.dPWM.get_Current() < MC.Option.PWM_DryRun) { // Сухой ход
+						journal.jprintf("BOOSTER(%d,%u>%d): %.3dA\n", WaterBoosterStatus, WaterBoosterTimeout, MC.Option.PWM_StartingTime, MC.dPWM.get_Current());
 						CriticalErrors |= ERRC_WaterBooster;
 						set_Error(ERR_PWM_DRY_RUN, (char*)__FUNCTION__);
 					} else if(MC.Option.PWM_Max && MC.dPWM.get_Current() > MC.Option.PWM_Max) { // Перегрузка
@@ -1843,7 +1844,7 @@ void vPumps( void * )
 			Charts_WaterBooster_work += TIME_SLICE_PUMPS;
 			TankCheckFlag = 2;
 		}
-		if((WaterBoosterTimeout += TIME_SLICE_PUMPS) < TIME_SLICE_PUMPS) WaterBoosterTimeout = 0xFFFFFFFF;
+		if(WaterBoosterTimeout > 0xFFFFFFFF - (uint32_t)TIME_SLICE_PUMPS) WaterBoosterTimeout = 0xFFFFFFFF; else WaterBoosterTimeout += TIME_SLICE_PUMPS;
 		if(AfterFilledTimer) if((AfterFilledTimer -= TIME_SLICE_PUMPS) < 0) AfterFilledTimer = 0;
 		for(uint8_t i = 0; i < RNUMBER; i++) MC.dRelay[i].NextTimerOn();
 

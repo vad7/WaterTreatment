@@ -331,7 +331,7 @@ class devPWM
       byte flags;                                      // флаги  0 - наличие счетчика,
       uint16_t numErr;                                 // число ошибок чтение по модбасу
       uint16_t Voltage;                                // 0.1V
-      uint16_t Current;                                  // Моментальный ток, мА
+      uint16_t Current;                                // Моментальный ток, мА
       uint16_t TestPower;
       char *note;                                      // Описание
       char *name;                                      // Имя
