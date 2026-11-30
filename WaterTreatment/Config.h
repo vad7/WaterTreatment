@@ -626,6 +626,7 @@ struct History_setup {
 	#define PWATER_OSMOS_MIN_DELTA		4		// минимальная разница между показаниями давления для добавки, сотые бара
 	#define PWATER_OSMOS_LASTPRESS_RENEW 30		// через сколько времени обновлять LastPress, если меньше дельты, секунды (0..255)
 	#define BOOSTERMAX_HIST_MAX			10		// Размер выборки для рассчета емкости бака насосной станции для корректировки при нулевом расходе
+	#define BOOSTER_DRY_RUN_MIN			50		// Минимальное потребление для определение сухого хода, мА
 	#define FEEDPUMP_MAX_WORK_TIME_ERR  (15*60*1000)	// Максимальное время непрерывного работы дозатора для ошибки, мс
 	#define USED_WATER_CONTINUOUS_MINTIME 10	// Минимальный квант времени для контроля непрерывного потребления (делитель (60000/TIME_READ_SENSOR) без остатка), сек
 	#define PIN_LED_SRV_INFO_NEXT_REGEN_PULSE 70UL // Длительность вспышки светодиода при запланированной регенерации

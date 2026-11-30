@@ -45,7 +45,10 @@ int8_t set_Error(int8_t _err, char *nam)
 		Errors[i] = _err;
 		ErrorsTime[i] = rtcSAM3X8.unixtime();
 		if(nam) {
-			journal.jprintf_date("$ERROR source: %s, code: %d (0x%X)\n", nam, _err, CriticalErrors);
+			journal.jprintf_date("$ERROR %d source: %s, code: %d (0x%X)\n", nam, _err, CriticalErrors);
+			if(_err == ERR_PWM_DRY_RUN || _err == ERR_PWM_MAX) {
+				journal.jprintf(" WBTime:%u", WaterBoosterTimeout);
+			}
 			if(xTaskGetSchedulerState() == taskSCHEDULER_RUNNING) {
 				journal.jprintf(" State:");
 				for(i = 0; i < RNUMBER; i++) journal.jprintf(" %s:%d", MC.dRelay[i].get_name(), MC.dRelay[i].get_Relay());
@@ -64,9 +67,6 @@ int8_t set_Error(int8_t _err, char *nam)
 					journal.jprintf("(%.1d=%d) [", Weight_value, Weight_adc_sum / (Weight_adc_flagFull ? WEIGHT_AVERAGE_BUFFER : Weight_adc_idx));
 					for(i = 0; i < WEIGHT_AVERAGE_BUFFER; i++) journal.jprintf("%d,", Weight_adc_filter[i]);
 					journal.jprintf("] %d", Weight_adc_idx);
-				} else if(_err == ERR_PWM_DRY_RUN || _err == ERR_PWM_MAX) {
-					journal.jprintf(" WBTime:%u", WaterBoosterTimeout);
-
 				}
 				journal.jprintf("\n");
 			}

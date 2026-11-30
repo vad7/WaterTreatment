@@ -1440,11 +1440,15 @@ void vReadSensor(void *)
 		{
 			// Основная группа регистров, включая мощность
 			if(MC.dPWM.get_readState(0) == OK) {
-				if(WaterBoosterStatus > 0 && WaterBoosterTimeout > (uint32_t)MC.Option.PWM_StartingTime) {
+				if(WaterBoosterStatus > 0 && WaterBoosterTimeout > MC.Option.PWM_StartingTime) {
 					if(MC.Option.PWM_DryRun && MC.dPWM.get_Current() < MC.Option.PWM_DryRun) { // Сухой ход
 						journal.jprintf("BOOSTER(%d,%u>%d): %.3dA\n", WaterBoosterStatus, WaterBoosterTimeout, MC.Option.PWM_StartingTime, MC.dPWM.get_Current());
-						CriticalErrors |= ERRC_WaterBooster;
-						set_Error(ERR_PWM_DRY_RUN, (char*)__FUNCTION__);
+						if(MC.dPWM.get_Current() > BOOSTER_DRY_RUN_MIN) {
+							CriticalErrors |= ERRC_WaterBooster;
+							set_Error(ERR_PWM_DRY_RUN, (char*)__FUNCTION__);
+						} else { // не включается
+							set_Error(ERR_PWM_START_FAILED, (char*)__FUNCTION__);
+						}
 					} else if(MC.Option.PWM_Max && MC.dPWM.get_Current() > MC.Option.PWM_Max) { // Перегрузка
 						CriticalErrors |= ERRC_WaterBooster;
 						set_Error(ERR_PWM_MAX, (char*)__FUNCTION__);

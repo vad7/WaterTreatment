@@ -317,8 +317,8 @@ class devPWM
       uint16_t get_numErr(){ return numErr; }            // Получить число ошибок чтения счетчика
       char*   get_note(){ return note; }                 // Получить описание датчика
       char*   get_name(){ return name; }                 // Получить имя датчика
-      int32_t get_Current(){ return Current; }
-      uint16_t get_Voltage(){ return Voltage; }
+      inline int32_t get_Current(){ return Current; }
+      inline uint16_t get_Voltage(){ return Voltage; }
       char* get_param(char *var, char *ret);           // Получить параметр PWM в виде строки
       boolean set_param(char *var, float f);
       void get_param_now(uint8_t modbus_addr, char var, char *strReturn); // Запросить регистр счетчика сейчас, для веб
