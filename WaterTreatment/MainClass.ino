@@ -45,9 +45,9 @@ int8_t set_Error(int8_t _err, char *nam)
 		Errors[i] = _err;
 		ErrorsTime[i] = rtcSAM3X8.unixtime();
 		if(nam) {
-			journal.jprintf_date("$ERROR %d source: %s, code: %d (0x%X)\n", nam, _err, CriticalErrors);
+			journal.jprintf_date("$ERROR %d (0x%X) source: %s\n", _err, CriticalErrors, nam);
 			if(_err == ERR_PWM_DRY_RUN || _err == ERR_PWM_MAX) {
-				journal.jprintf(" WBTime:%u", WaterBoosterTimeout);
+				journal.jprintf(" WBTime:%u\n", WaterBoosterTimeout);
 			}
 			if(xTaskGetSchedulerState() == taskSCHEDULER_RUNNING) {
 				journal.jprintf(" State:");
